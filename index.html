@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기사의 모험 - 메인 메뉴</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1 class="game-title">⚔️ 기사의 모험 ⚔️</h1>
+            <div class="gold-display">
+                <span class="gold-icon">🪙</span>
+                <span id="gold-amount">1000</span>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2>게임 모드</h2>
+            <div class="menu-grid">
+                <button class="menu-btn puzzle-mode" onclick="navigateToMode('puzzle')">
+                    <span class="btn-icon">🧩</span>
+                    <span class="btn-text">퍼즐 모드</span>
+                </button>
+                <button class="menu-btn tournament-mode" onclick="navigateToMode('tournament')">
+                    <span class="btn-icon">🏆</span>
+                    <span class="btn-text">토너먼트 모드</span>
+                </button>
+                <button class="menu-btn dungeon-mode" onclick="navigateToMode('dungeon')">
+                    <span class="btn-icon">🏰</span>
+                    <span class="btn-text">던전 모드</span>
+                </button>
+                <button class="menu-btn practice-mode" onclick="navigateToMode('practice')">
+                    <span class="btn-icon">🎯</span>
+                    <span class="btn-text">연습 모드</span>
+                </button>
+                <button class="menu-btn versus-mode" onclick="navigateToMode('versus')">
+                    <span class="btn-icon">⚔️</span>
+                    <span class="btn-text">대전 모드</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2>컬렉션 & 상점</h2>
+            <div class="menu-grid">
+                <button class="menu-btn collection-btn" onclick="openCollection()">
+                    <span class="btn-icon">📦</span>
+                    <span class="btn-text">내 기물</span>
+                </button>
+                <button class="menu-btn shop-btn" onclick="openShop()">
+                    <span class="btn-icon">🛒</span>
+                    <span class="btn-text">상점</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <button class="menu-btn credits-btn" onclick="openCredits()">
+                <span class="btn-icon">ℹ️</span>
+                <span class="btn-text">크레딧</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 모달들 -->
+    <div id="collection-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('collection-modal')">&times;</span>
+            <h2>내 기물 관리</h2>
+            <div id="collection-content"></div>
+        </div>
+    </div>
+
+    <div id="shop-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('shop-modal')">&times;</span>
+            <h2>상점</h2>
+            <div id="shop-content"></div>
+        </div>
+    </div>
+
+    <div id="credits-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('credits-modal')">&times;</span>
+            <h2>크레딧</h2>
+            <div id="credits-content"></div>
+        </div>
+    </div>
+
+    <script src="js/music.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

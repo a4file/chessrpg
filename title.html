@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>기사의 모험</title>
+    <link rel="stylesheet" href="css/title.css">
+</head>
+<body>
+    <div class="title-container">
+        <div class="title-content">
+            <div class="game-logo">
+                <h1 class="game-title">기사의 모험</h1>
+                <div class="subtitle">체스와 어드벤처의 만남</div>
+            </div>
+
+            <div class="button-section">
+                <button class="title-btn start-btn" onclick="startGame()">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-text">게임 시작</span>
+                </button>
+
+                <button class="title-btn load-btn" onclick="loadGame()">
+                    <span class="btn-icon">💾</span>
+                    <span class="btn-text">저장</span>
+                </button>
+
+                <button class="title-btn credits-btn" onclick="showCredits()">
+                    <span class="btn-icon">ℹ️</span>
+                    <span class="btn-text">크레딧</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 크레딧 모달 -->
+    <div id="credits-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('credits-modal')">&times;</span>
+            <h2>크레딧</h2>
+            <div id="credits-content"></div>
+        </div>
+    </div>
+
+    <script src="js/music.js"></script>
+    <script src="js/title.js"></script>
+</body>
+</html>
+

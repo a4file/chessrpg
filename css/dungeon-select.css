@@ -1,0 +1,194 @@
+/* 던전 레벨 선택 화면 스타일 */
+
+.dungeon-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dungeon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.dungeon-header h1 {
+    font-size: 2em;
+    color: #fff;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.dungeon-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.level-list-section h2 {
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.level-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.level-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+}
+
+.level-card:hover {
+    transform: translateY(-5px);
+    border-color: #3498db;
+    box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+}
+
+.level-card.completed {
+    opacity: 0.7;
+    border-color: #27ae60;
+}
+
+.level-card.completed::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #27ae60;
+    font-size: 24px;
+}
+
+.level-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.level-card-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.level-card-difficulty {
+    display: flex;
+    gap: 2px;
+}
+
+.difficulty-star {
+    color: #f39c12;
+    font-size: 18px;
+}
+
+.level-card-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.level-card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.level-card-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.level-card-actions button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.quick-actions button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+    .level-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .dungeon-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .quick-actions {
+        flex-direction: column;
+    }
+}
+

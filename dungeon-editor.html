@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기사의 모험 - 던전 레벨 에디터</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dungeon-editor.css">
+</head>
+<body>
+    <div class="editor-container">
+        <div class="editor-header">
+            <button onclick="goBackToDungeon()" class="back-btn">← 던전으로</button>
+            <h1>✏️ 레벨 에디터</h1>
+            <div class="header-actions">
+                <button class="btn-secondary" onclick="loadLevel()">📂 불러오기</button>
+                <button class="btn-primary" onclick="saveLevel()">💾 저장</button>
+                <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+            </div>
+        </div>
+
+        <div class="editor-content">
+            <!-- 왼쪽: 도구 패널 -->
+            <div class="editor-sidebar">
+                <div class="sidebar-section">
+                    <h3>기물 선택</h3>
+                    <div class="piece-palette" id="piece-palette">
+                        <!-- 기물 버튼들이 여기에 추가됨 -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>도구</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn active" data-tool="place" onclick="selectTool('place')">
+                            <span>📍</span> 배치
+                        </button>
+                        <button class="tool-btn" data-tool="remove" onclick="selectTool('remove')">
+                            <span>🗑️</span> 삭제
+                        </button>
+                        <button class="tool-btn" data-tool="clear" onclick="clearBoard()">
+                            <span>🧹</span> 전체 삭제
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>레벨 정보</h3>
+                    <div class="level-info-form">
+                        <label>레벨 이름:</label>
+                        <input type="text" id="level-name" placeholder="레벨 이름을 입력하세요">
+                        
+                        <label>설명:</label>
+                        <textarea id="level-description" placeholder="레벨 설명을 입력하세요" rows="3"></textarea>
+                        
+                        <label>난이도:</label>
+                        <select id="level-difficulty">
+                            <option value="1">⭐ 쉬움</option>
+                            <option value="2" selected>⭐⭐ 보통</option>
+                            <option value="3">⭐⭐⭐ 어려움</option>
+                        </select>
+
+                        <label>승리 조건:</label>
+                        <select id="win-condition">
+                            <option value="checkmate" selected>체크메이트</option>
+                            <option value="capture-king">킹 잡기</option>
+                            <option value="survive">생존 (N턴)</option>
+                        </select>
+
+                        <div class="form-row">
+                            <label>
+                                <input type="checkbox" id="level-public"> 공개 레벨
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 가운데: 체스 보드 -->
+            <div class="editor-main">
+                <div class="board-container">
+                    <div class="chessboard" id="editor-board"></div>
+                    <div class="board-controls">
+                        <button class="btn-secondary" onclick="flipBoard()">🔄 보드 뒤집기</button>
+                        <button class="btn-secondary" onclick="resetToDefault()">♟️ 기본 설정</button>
+                        <button class="btn-primary" onclick="testLevel()">▶️ 테스트 플레이</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오른쪽: 레벨 목록 / 미리보기 -->
+            <div class="editor-panel">
+                <div class="panel-section">
+                    <h3>저장된 레벨</h3>
+                    <div class="saved-levels" id="saved-levels">
+                        <!-- 저장된 레벨 목록 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/music.js"></script>
+    <script src="js/dungeon-editor.js"></script>
+</body>
+</html>
+

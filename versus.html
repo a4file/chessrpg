@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기사의 모험 - 대전 모드</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <button onclick="goToMain()" class="back-btn">← 메인으로</button>
+            <h1>⚔️ 대전 모드</h1>
+            <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+        </div>
+        <div id="mode-special-info" class="mode-special-info"></div>
+        
+        <div class="game-info">
+            <div class="player-info">
+                <div class="player-card player-me">
+                    <div class="player-icon">🛡️</div>
+                    <div class="player-name">플레이어 1 (백색)</div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="player-card player-opponent">
+                    <div class="player-icon">⚔️</div>
+                    <div class="player-name">플레이어 2 (흑색)</div>
+                </div>
+            </div>
+            <div class="current-player">
+                <span>현재 차례: </span>
+                <span id="current-turn">백색</span>
+            </div>
+            <div class="game-status" id="game-status"></div>
+        </div>
+        <div class="chessboard" id="chessboard"></div>
+        <div class="controls">
+            <button id="reset-btn">게임 초기화</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/stockfish.js@10/stockfish.min.js"></script>
+    <script src="js/stockfish-integration.js"></script>
+    <script src="js/music.js"></script>
+    <script>
+        // gameMode 오버라이드 및 goToMain 함수 정의
+        window.getGameModeFromURL = function() { return 'versus'; };
+        window.goToMain = function() { window.location.href = 'index.html'; };
+    </script>
+    <script src="js/game.js"></script>
+</body>
+</html>
+

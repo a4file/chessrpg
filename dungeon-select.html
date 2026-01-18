@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기사의 모험 - 던전 레벨 선택</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dungeon-select.css">
+</head>
+<body>
+    <div class="dungeon-container">
+        <div class="dungeon-header">
+            <button onclick="goToMain()" class="back-btn">← 메인으로</button>
+            <h1>🏰 던전 모드</h1>
+            <div class="header-actions">
+                <button class="btn-secondary" onclick="openEditor()">✏️ 레벨 에디터</button>
+                <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+            </div>
+        </div>
+
+        <div class="dungeon-content">
+            <div class="level-list-section">
+                <h2>던전 레벨</h2>
+                <div class="level-list" id="level-list">
+                    <!-- 레벨 카드들이 여기에 동적으로 추가됨 -->
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <button class="btn-primary" onclick="openEditor()">
+                    <span class="btn-icon">➕</span>
+                    <span>새 레벨 만들기</span>
+                </button>
+                <button class="btn-secondary" onclick="loadLevelFromEditor()">
+                    <span class="btn-icon">📂</span>
+                    <span>에디터에서 불러오기</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 레벨 미리보기 모달 -->
+    <div id="level-preview-modal" class="modal">
+        <div class="modal-content level-preview-content">
+            <span class="close" onclick="closeLevelPreview()">&times;</span>
+            <div id="level-preview-body"></div>
+        </div>
+    </div>
+
+    <script src="js/music.js"></script>
+    <script src="js/dungeon-select.js"></script>
+</body>
+</html>
+

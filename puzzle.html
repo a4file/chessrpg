@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기사의 모험 - 퍼즐 모드</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <button onclick="goToMain()" class="back-btn">← 메인으로</button>
+            <h1>🧩 퍼즐 모드</h1>
+            <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+        </div>
+        <div id="mode-special-info" class="mode-special-info"></div>
+        <div class="game-mode">
+            <label>난이도: </label>
+            <select id="ai-difficulty">
+                <option value="1">쉬움 - +50🪙</option>
+                <option value="2" selected>보통 - +100🪙</option>
+                <option value="3">어려움 - +200🪙</option>
+                <option value="custom">커스텀 설정 ⚙️</option>
+            </select>
+            <button id="custom-ai-btn" onclick="openCustomAISettings()" style="display: none; padding: 8px 15px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">커스텀 설정</button>
+        </div>
+        
+        <!-- 커스텀 AI 설정 모달 -->
+        <div id="custom-ai-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeCustomAIModal()">&times;</span>
+                <h2>커스텀 AI 설정</h2>
+                <div id="custom-ai-content"></div>
+            </div>
+        </div>
+        
+        <div class="game-info">
+            <div class="player-info">
+                <div class="player-card player-me">
+                    <div class="player-icon">🛡️</div>
+                    <div class="player-name">나 (백색)</div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="player-card player-opponent">
+                    <div class="player-icon">🤖</div>
+                    <div class="player-name">퍼즐 AI</div>
+                </div>
+            </div>
+            <div class="current-player">
+                <span>현재 차례: </span>
+                <span id="current-turn">백색</span>
+            </div>
+            <div class="game-status" id="game-status"></div>
+        </div>
+        <div class="chessboard" id="chessboard"></div>
+        <div class="controls">
+            <button id="reset-btn">다시 시작</button>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/stockfish.js@10/stockfish.min.js"></script>
+    <script src="js/stockfish-integration.js"></script>
+    <script src="js/chess-rules.js"></script>
+    <script src="js/music.js"></script>
+    <script>
+        // gameMode 오버라이드 및 goToMain 함수 정의
+        window.getGameModeFromURL = function() { return 'puzzle'; };
+        window.goToMain = function() { window.location.href = 'index.html'; };
+    </script>
+    <script src="js/game.js"></script>
+</body>
+</html>
+

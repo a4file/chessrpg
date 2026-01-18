@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기사의 모험 - 던전 모드</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-header">
+            <button onclick="goToMain()" class="back-btn">← 메인으로</button>
+            <h1>🏰 던전 모드</h1>
+            <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+        </div>
+        <div id="mode-special-info" class="mode-special-info"></div>
+        
+        <div class="game-info">
+            <div class="player-info">
+                <div class="player-card player-me">
+                    <div class="player-icon">🛡️</div>
+                    <div class="player-name">나 (백색)</div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="player-card player-opponent">
+                    <div class="player-icon">👹</div>
+                    <div class="player-name" id="opponent-name">던전 보스</div>
+                </div>
+            </div>
+            <div class="current-player">
+                <span>현재 차례: </span>
+                <span id="current-turn">백색</span>
+            </div>
+            <div class="game-status" id="game-status"></div>
+        </div>
+        <div class="chessboard" id="chessboard"></div>
+        <div class="controls">
+            <button id="reset-btn">다시 시작</button>
+        </div>
+    </div>
+
+    <!-- 승리 모달 -->
+    <div id="victory-modal" class="modal">
+        <div class="modal-content victory-modal-content">
+            <h2>🎉 승리! 🎉</h2>
+            <div id="victory-reward" class="victory-reward"></div>
+            <div class="victory-actions">
+                <button class="btn-victory btn-next" onclick="goToNextStage()">➡️ 다음 스테이지</button>
+                <button class="btn-victory btn-retry" onclick="retryLevel()">🔄 다시 시작</button>
+                <button class="btn-victory btn-dungeon" onclick="goToDungeonSelect()">🏰 던전 선택</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/stockfish.js@10/stockfish.min.js"></script>
+    <script src="js/stockfish-integration.js"></script>
+    <script src="js/chess-rules.js"></script>
+    <script src="js/music.js"></script>
+    <script>
+        // gameMode 오버라이드 및 goToMain 함수 정의
+        window.getGameModeFromURL = function() { return 'dungeon'; };
+        window.goToMain = function() { window.location.href = 'dungeon-select.html'; };
+        
+        // 레벨 로드 로직
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const levelId = urlParams.get('level');
+            const isTest = urlParams.get('test') === 'true';
+            
+            if (levelId) {
+                // 레벨 정보 로드 및 표시
+                const savedLevels = JSON.parse(localStorage.getItem('dungeonLevels') || '[]');
+                const level = savedLevels.find(l => l.id === levelId);
+                
+                if (level) {
+                    // 레벨 이름 표시
+                    const opponentName = document.getElementById('opponent-name');
+                    if (opponentName) {
+                        opponentName.textContent = level.name;
+                    }
+                    
+                    // 커스텀 보드가 있으면 game.js에 전달할 수 있도록 저장
+                    if (level.board) {
+                        window.dungeonLevelBoard = level.board;
+                        window.dungeonLevelWinCondition = level.winCondition;
+                    }
+                    
+                    // 테스트 모드 표시
+                    if (isTest) {
+                        const modeInfo = document.getElementById('mode-special-info');
+                        if (modeInfo) {
+                            modeInfo.innerHTML = '<p style="color: #3498db; padding: 10px; background: rgba(52, 152, 219, 0.2); border-radius: 5px;">🧪 테스트 모드 - 레벨: ' + level.name + '</p>';
+                        }
+                    }
+                }
+            }
+        })();
+        
+        // 승리 모달 관련 함수들
+        function goToNextStage() {
+            playButtonSound();
+            const levelId = window.currentLevelId || localStorage.getItem('currentPlayingLevel');
+            const savedLevels = JSON.parse(localStorage.getItem('dungeonLevels') || '[]');
+            
+            if (levelId && savedLevels.length > 0) {
+                // 현재 레벨의 인덱스 찾기
+                const currentIndex = savedLevels.findIndex(l => l.id === levelId);
+                const nextIndex = currentIndex + 1;
+                
+                if (nextIndex < savedLevels.length) {
+                    // 다음 레벨로 이동
+                    const nextLevel = savedLevels[nextIndex];
+                    localStorage.setItem('currentPlayingLevel', nextLevel.id);
+                    window.location.href = `dungeon.html?level=${nextLevel.id}`;
+                } else {
+                    // 마지막 레벨이면 던전 선택창으로
+                    alert('모든 레벨을 완료했습니다!');
+                    goToDungeonSelect();
+                }
+            } else {
+                goToDungeonSelect();
+            }
+        }
+        
+        function retryLevel() {
+            playButtonSound();
+            const levelId = window.currentLevelId || localStorage.getItem('currentPlayingLevel');
+            if (levelId) {
+                window.location.href = `dungeon.html?level=${levelId}`;
+            } else {
+                window.location.reload();
+            }
+        }
+        
+        function goToDungeonSelect() {
+            playButtonSound();
+            window.location.href = 'dungeon-select.html';
+        }
+        
+        // 모달 닫기 (외부 클릭)
+        window.onclick = function(event) {
+            const modal = document.getElementById('victory-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+    <script src="js/game.js"></script>
+</body>
+</html>
+
