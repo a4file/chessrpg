@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#3b3f80">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>기사의 모험 - 던전 레벨 선택</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dungeon-select.css">
@@ -10,11 +12,11 @@
 <body>
     <div class="dungeon-container">
         <div class="dungeon-header">
-            <button onclick="goToMain()" class="back-btn">← 메인으로</button>
+            <button onclick="goToMain()" class="back-btn" type="button">← 메인으로</button>
             <h1>🏰 던전 모드</h1>
             <div class="header-actions">
-                <button class="btn-secondary" onclick="openEditor()">✏️ 레벨 에디터</button>
-                <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+                <button class="btn-secondary" type="button" onclick="openEditor()">✏️ 레벨 에디터</button>
+                <button id="music-toggle" class="music-btn" type="button" onclick="toggleBackgroundMusic()">🔊</button>
             </div>
         </div>
 
@@ -27,11 +29,11 @@
             </div>
 
             <div class="quick-actions">
-                <button class="btn-primary" onclick="openEditor()">
+                <button class="btn-primary" type="button" onclick="openEditor()">
                     <span class="btn-icon">➕</span>
                     <span>새 레벨 만들기</span>
                 </button>
-                <button class="btn-secondary" onclick="loadLevelFromEditor()">
+                <button class="btn-secondary" type="button" onclick="loadLevelFromEditor()">
                     <span class="btn-icon">📂</span>
                     <span>에디터에서 불러오기</span>
                 </button>
@@ -40,15 +42,15 @@
     </div>
 
     <!-- 레벨 미리보기 모달 -->
-    <div id="level-preview-modal" class="modal">
+    <div id="level-preview-modal" class="modal" role="dialog" aria-modal="true">
         <div class="modal-content level-preview-content">
-            <span class="close" onclick="closeLevelPreview()">&times;</span>
+            <span class="close" role="button" aria-label="닫기" onclick="closeLevelPreview()">&times;</span>
             <div id="level-preview-body"></div>
         </div>
     </div>
 
     <script src="js/music.js"></script>
+    <script src="js/dungeon-data.js"></script>
     <script src="js/dungeon-select.js"></script>
 </body>
 </html>
-

@@ -2,19 +2,21 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#3b3f80">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>기사의 모험 - 던전 모드</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">
         <div class="game-header">
-            <button onclick="goToMain()" class="back-btn">← 메인으로</button>
+            <button onclick="goToMain()" class="back-btn" type="button">← 던전 선택</button>
             <h1>🏰 던전 모드</h1>
-            <button id="music-toggle" class="music-btn" onclick="toggleBackgroundMusic()">🔊</button>
+            <button id="music-toggle" class="music-btn" type="button" onclick="toggleBackgroundMusic()">🔊</button>
         </div>
         <div id="mode-special-info" class="mode-special-info"></div>
-        
+
         <div class="game-info">
             <div class="player-info">
                 <div class="player-card player-me">
@@ -33,109 +35,119 @@
             </div>
             <div class="game-status" id="game-status"></div>
         </div>
-        <div class="chessboard" id="chessboard"></div>
+        <div class="chessboard" id="chessboard" role="grid" aria-label="체스판"></div>
         <div class="controls">
-            <button id="reset-btn">다시 시작</button>
+            <button id="hint-btn" class="secondary-btn" type="button">💡 힌트</button>
+            <button id="undo-btn" class="secondary-btn" type="button">↩️ 무르기</button>
+            <button id="reset-btn" type="button">다시 시작</button>
         </div>
     </div>
 
     <!-- 승리 모달 -->
-    <div id="victory-modal" class="modal">
+    <div id="victory-modal" class="modal" role="dialog" aria-modal="true">
         <div class="modal-content victory-modal-content">
             <h2>🎉 승리! 🎉</h2>
             <div id="victory-reward" class="victory-reward"></div>
             <div class="victory-actions">
-                <button class="btn-victory btn-next" onclick="goToNextStage()">➡️ 다음 스테이지</button>
-                <button class="btn-victory btn-retry" onclick="retryLevel()">🔄 다시 시작</button>
-                <button class="btn-victory btn-dungeon" onclick="goToDungeonSelect()">🏰 던전 선택</button>
+                <button class="btn-victory btn-next" type="button" onclick="goToNextStage()">➡️ 다음 스테이지</button>
+                <button class="btn-victory btn-retry" type="button" onclick="retryLevel()">🔄 다시 시작</button>
+                <button class="btn-victory btn-dungeon" type="button" onclick="goToDungeonSelect()">🏰 던전 선택</button>
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/stockfish.js@10/stockfish.min.js"></script>
-    <script src="js/stockfish-integration.js"></script>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/toss-adapter.js"></script>
+    <script src="js/dungeon-data.js"></script>
+    <script src="js/ai-engine.js"></script>
     <script src="js/chess-rules.js"></script>
     <script src="js/music.js"></script>
     <script>
         // gameMode 오버라이드 및 goToMain 함수 정의
         window.getGameModeFromURL = function() { return 'dungeon'; };
         window.goToMain = function() { window.location.href = 'dungeon-select.html'; };
-        
+
         // 레벨 로드 로직
         (function() {
             const urlParams = new URLSearchParams(window.location.search);
             const levelId = urlParams.get('level');
             const isTest = urlParams.get('test') === 'true';
-            
-            if (levelId) {
-                // 레벨 정보 로드 및 표시
-                const savedLevels = JSON.parse(localStorage.getItem('dungeonLevels') || '[]');
-                const level = savedLevels.find(l => l.id === levelId);
-                
-                if (level) {
-                    // 레벨 이름 표시
-                    const opponentName = document.getElementById('opponent-name');
-                    if (opponentName) {
-                        opponentName.textContent = level.name;
-                    }
-                    
-                    // 커스텀 보드가 있으면 game.js에 전달할 수 있도록 저장
-                    if (level.board) {
-                        window.dungeonLevelBoard = level.board;
-                        window.dungeonLevelWinCondition = level.winCondition;
-                    }
-                    
-                    // 테스트 모드 표시
-                    if (isTest) {
-                        const modeInfo = document.getElementById('mode-special-info');
-                        if (modeInfo) {
-                            modeInfo.innerHTML = '<p style="color: #3498db; padding: 10px; background: rgba(52, 152, 219, 0.2); border-radius: 5px;">🧪 테스트 모드 - 레벨: ' + level.name + '</p>';
-                        }
-                    }
+            const modeInfo = document.getElementById('mode-special-info');
+
+            if (!levelId) return;
+
+            const level = (window.DungeonData && DungeonData.getLevel) ? DungeonData.getLevel(levelId) : null;
+
+            if (level) {
+                window.currentLevelId = level.id;
+                try { localStorage.setItem('currentPlayingLevel', level.id); } catch (e) { /* ignore */ }
+
+                const opponentName = document.getElementById('opponent-name');
+                if (opponentName) opponentName.textContent = level.name;
+
+                if (level.board) {
+                    window.dungeonLevelBoard = level.board;
+                    window.dungeonLevelWinCondition = level.winCondition;
                 }
+
+                if (isTest && modeInfo) {
+                    const safeName = (window.DungeonData && DungeonData.escapeHtml) ? DungeonData.escapeHtml(level.name) : level.name;
+                    modeInfo.innerHTML = '<p class="mode-info-note test-mode">🧪 테스트 모드 - 레벨: ' + safeName + '</p>';
+                }
+            } else if (modeInfo) {
+                modeInfo.innerHTML = '<p class="mode-info-note">레벨을 찾을 수 없어 기본 던전으로 시작합니다.</p>';
             }
         })();
-        
-        // 승리 모달 관련 함수들
-        function goToNextStage() {
-            playButtonSound();
-            const levelId = window.currentLevelId || localStorage.getItem('currentPlayingLevel');
-            const savedLevels = JSON.parse(localStorage.getItem('dungeonLevels') || '[]');
-            
-            if (levelId && savedLevels.length > 0) {
-                // 현재 레벨의 인덱스 찾기
-                const currentIndex = savedLevels.findIndex(l => l.id === levelId);
-                const nextIndex = currentIndex + 1;
-                
-                if (nextIndex < savedLevels.length) {
-                    // 다음 레벨로 이동
-                    const nextLevel = savedLevels[nextIndex];
-                    localStorage.setItem('currentPlayingLevel', nextLevel.id);
-                    window.location.href = `dungeon.html?level=${nextLevel.id}`;
-                } else {
-                    // 마지막 레벨이면 던전 선택창으로
-                    alert('모든 레벨을 완료했습니다!');
-                    goToDungeonSelect();
-                }
-            } else {
-                goToDungeonSelect();
+
+        // 전면 광고 훅: 스테이지 전환 시 (사용자가 버튼을 누른 뒤에만 노출)
+        async function showStageTransitionAd(reason) {
+            if (window.TossAdapter && TossAdapter.ads && typeof TossAdapter.ads.showInterstitial === 'function') {
+                try { await TossAdapter.ads.showInterstitial(reason); } catch (e) { /* 광고 실패해도 진행 */ }
             }
         }
-        
-        function retryLevel() {
+
+        // 승리 모달 관련 함수들
+        async function goToNextStage() {
             playButtonSound();
             const levelId = window.currentLevelId || localStorage.getItem('currentPlayingLevel');
+            const savedLevels = (window.DungeonData ? DungeonData.getLevels() : []);
+            let nextLevel = null;
+
+            if (levelId && savedLevels.length > 0) {
+                const currentIndex = savedLevels.findIndex(l => l.id === levelId);
+                if (currentIndex >= 0 && currentIndex + 1 < savedLevels.length) {
+                    nextLevel = savedLevels[currentIndex + 1];
+                }
+            }
+
+            if (!nextLevel) {
+                alert('모든 레벨을 완료했습니다!');
+                goToDungeonSelect();
+                return;
+            }
+
+            await showStageTransitionAd('stage-transition');
+            try { localStorage.setItem('currentPlayingLevel', nextLevel.id); } catch (e) { /* ignore */ }
+            window.location.href = `dungeon.html?level=${encodeURIComponent(nextLevel.id)}`;
+        }
+
+        async function retryLevel() {
+            playButtonSound();
+            await showStageTransitionAd('stage-retry');
+            const levelId = window.currentLevelId || localStorage.getItem('currentPlayingLevel');
             if (levelId) {
-                window.location.href = `dungeon.html?level=${levelId}`;
+                window.location.href = `dungeon.html?level=${encodeURIComponent(levelId)}`;
             } else {
                 window.location.reload();
             }
         }
-        
+
         function goToDungeonSelect() {
             playButtonSound();
             window.location.href = 'dungeon-select.html';
         }
-        
+
         // 모달 닫기 (외부 클릭)
         window.onclick = function(event) {
             const modal = document.getElementById('victory-modal');
@@ -147,4 +159,3 @@
     <script src="js/game.js"></script>
 </body>
 </html>
-
