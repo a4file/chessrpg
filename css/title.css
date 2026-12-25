@@ -4,19 +4,36 @@
     box-sizing: border-box;
 }
 
+:root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: 
-        linear-gradient(180deg, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.8) 30%, rgba(15, 52, 96, 0.8) 70%, rgba(26, 26, 46, 0.8) 100%),
-        url('../assets/title.png') center/cover no-repeat;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(102, 126, 234, 0.22) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(26, 26, 46, 0.96) 0%, rgba(22, 33, 62, 0.96) 30%, rgba(15, 52, 96, 0.96) 70%, rgba(26, 26, 46, 0.96) 100%);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
     overflow-x: hidden;
     position: relative;
     background-attachment: fixed;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
 }
 
 /* 배경 장식 */
@@ -37,21 +54,22 @@ body::before {
 .title-container {
     width: 100%;
     max-width: 500px;
-    min-height: 100vh;
+    min-height: calc(100vh - 32px);
+    min-height: calc(100dvh - 32px);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
     z-index: 1;
-    padding: 40px 20px;
+    padding: 20px 4px;
 }
 
 .title-content {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 60px;
+    gap: clamp(32px, 8vh, 60px);
     align-items: center;
 }
 
@@ -78,14 +96,14 @@ body::before {
 }
 
 .game-title {
-    font-size: 3.5em;
+    font-size: clamp(2.2rem, 11vw, 3.5em);
     font-weight: bold;
     margin-bottom: 10px;
     background: linear-gradient(135deg, #ffd700, #ffed4e, #fff8dc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+    filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.45));
     animation: glow 2s ease-in-out infinite alternate;
 }
 
@@ -116,8 +134,9 @@ body::before {
 
 .title-btn {
     width: 100%;
-    padding: 25px 30px;
-    font-size: 1.5em;
+    min-height: 64px;
+    padding: 18px 22px;
+    font-size: clamp(1.15rem, 5vw, 1.5em);
     font-weight: bold;
     color: #fff8dc;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(255, 215, 0, 0.5);
@@ -130,7 +149,7 @@ body::before {
     justify-content: center;
     gap: 15px;
     transition: all 0.2s ease;
-    box-shadow: 
+    box-shadow:
         0 8px 0 rgba(0, 0, 0, 0.5),
         0 4px 8px rgba(0, 0, 0, 0.6),
         inset 0 2px 0 rgba(255, 255, 255, 0.2),
@@ -140,6 +159,8 @@ body::before {
     background: linear-gradient(135deg, #cd853f 0%, #8b6914 50%, #654321 100%);
     font-family: 'Georgia', 'Times New Roman', serif;
     letter-spacing: 1px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .title-btn::before {
@@ -274,12 +295,13 @@ body::before {
 .modal-content {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     margin: 10% auto;
-    padding: 30px;
+    padding: 20px;
     border: 2px solid #ffd700;
     border-radius: 20px;
-    width: 90%;
-    max-width: 500px;
-    max-height: 70vh;
+    width: 100%;
+    max-width: 480px;
+    max-height: 80vh;
+    max-height: 80dvh;
     overflow-y: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     position: relative;
@@ -313,47 +335,67 @@ body::before {
     body {
         background-attachment: scroll;
     }
-    
+
     .game-title {
-        font-size: 2.5em;
+        font-size: clamp(2rem, 11vw, 2.6em);
     }
-    
+
     .logo-icon {
         font-size: 90px;
     }
-    
+
     .subtitle {
         font-size: 1em;
     }
-    
+
     .title-btn {
-        padding: 20px 25px;
-        font-size: 1.3em;
+        padding: 16px 20px;
+        font-size: 1.2em;
     }
-    
+
     .button-section {
-        gap: 15px;
+        gap: 14px;
     }
 }
 
 @media (max-height: 700px) {
     .title-content {
-        gap: 40px;
+        gap: 28px;
     }
-    
+
+    .title-container {
+        padding: 12px 4px;
+    }
+
     .logo-icon {
         font-size: 80px;
     }
-    
-    .game-title {
-        font-size: 2.2em;
+
+    .title-btn {
+        min-height: 54px;
+        padding: 12px 18px;
+        font-size: 1.1em;
     }
 }
 
 /* 세로 긴 화면 대응 */
 @media (min-height: 800px) {
     .title-content {
-        gap: 80px;
+        gap: clamp(40px, 9vh, 80px);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .title-btn:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 10px 0 rgba(0, 0, 0, 0.5),
+            0 6px 12px rgba(0, 0, 0, 0.6),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3),
+            inset 0 -2px 0 rgba(0, 0, 0, 0.3),
+            0 0 20px rgba(255, 215, 0, 0.4);
+        border-color: #daa520;
+        background: linear-gradient(135deg, #daa520 0%, #cd853f 50%, #8b6914 100%);
     }
 }
 

@@ -6,11 +6,34 @@ const GameData = {
     unlockedPieces: JSON.parse(localStorage.getItem('unlockedPieces') || '[]')
 };
 
+// 간단한 토스트 메시지 (game.js가 없는 메인 페이지용)
+function showToast(message, duration) {
+    if (typeof window.showToast === 'function' && window.showToast !== showToast) {
+        window.showToast(message, duration);
+        return;
+    }
+    let el = document.getElementById('toast');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'toast';
+        el.className = 'toast';
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => el.classList.remove('show'), duration || 2200);
+}
+window.showToast = window.showToast || showToast;
+
 // 골드 업데이트
 function updateGold(amount) {
     GameData.gold = Math.max(0, GameData.gold + amount);
-    localStorage.setItem('gameGold', GameData.gold.toString());
-    document.getElementById('gold-amount').textContent = GameData.gold;
+    try { localStorage.setItem('gameGold', GameData.gold.toString()); } catch (e) { /* ignore */ }
+    const goldEl = document.getElementById('gold-amount');
+    if (goldEl) goldEl.textContent = GameData.gold;
 }
 
 // AI 난이도별 골드 보상
@@ -185,10 +208,24 @@ function savePieceSetup() {
 
 function resetPieces() {
     GameData.pieceSetup = null;
-    localStorage.removeItem('pieceSetup');
+    try { localStorage.removeItem('pieceSetup'); } catch (e) { /* ignore */ }
     alert('기본 배치로 초기화되었습니다.');
-    if (document.getElementById('piece-setup-area').innerHTML) {
+    const area = document.getElementById('piece-setup-area');
+    if (area && area.innerHTML) {
         renderSetupBoard();
+    }
+}
+
+// 리더보드 열기 (앱인토스 게임센터 / 웹에서는 안내 메시지)
+function openLeaderboard() {
+    playButtonSound();
+    if (window.TossAdapter && TossAdapter.leaderboard && typeof TossAdapter.leaderboard.open === 'function') {
+        TossAdapter.leaderboard.open().then(function(result) {
+            if (!result || !result.opened) {
+                if (window.showToast) showToast('리더보드는 토스 앱에서 확인할 수 있어요.');
+                else alert('리더보드는 토스 앱에서 확인할 수 있어요.');
+            }
+        }).catch(function() {});
     }
 }
 
@@ -338,8 +375,9 @@ window.onclick = function(event) {
 
 // 페이지 로드 시 골드 업데이트
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('gold-amount').textContent = GameData.gold;
-    // 배경음악 초기화
-    initBackgroundMusic();
+    const goldEl = document.getElementById('gold-amount');
+    if (goldEl) goldEl.textContent = GameData.gold;
+    // 배경음악 초기화 (music.js에서 중복 호출은 무시됨)
+    if (typeof initBackgroundMusic === 'function') initBackgroundMusic();
 });
 
